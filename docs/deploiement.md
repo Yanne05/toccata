@@ -33,7 +33,7 @@ Le port est lu dans `PORT`, que ces plateformes renseignent. Sans Docker : const
 
 ### Version en ligne
 
-L'application est publiée sur https://toccata.onrender.com (offre gratuite de Render, Francfort, une instance). Après un envoi de code sur la branche `main`, ouvrez le service dans Render et choisissez « Manual Deploy » : le déploiement n'est pas automatique et interrompt les parties en cours. L'offre gratuite met le service en veille après 15 minutes d'inactivité ; ouvrez le lien une à deux minutes avant une séance.
+L'application est publiée sur https://toccata.onrender.com (offre gratuite de Render, Francfort, une instance). Après un envoi de code sur la branche `main`, ouvrez le service dans Render et choisissez « Manual Deploy » : le déploiement n'est pas automatique et interrompt les parties en cours. L'offre gratuite met le service en veille après 15 minutes sans trafic. Pour l'éviter, le serveur visite sa propre adresse toutes les 10 minutes (`KEEP_AWAKE=0` pour l'arrêter). Render accorde 750 heures gratuites par mois et par espace de travail, soit un seul service allumé en permanence (744 heures pour 31 jours) : n'y ajoutez pas un second service gratuit, sinon tous seraient suspendus jusqu'au mois suivant. Render peut aussi redémarrer un service gratuit à tout moment.
 
 ## VPS avec Nginx
 
