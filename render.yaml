@@ -1,0 +1,18 @@
+# Déploiement Render : une seule instance, car les parties vivent en mémoire.
+services:
+  - type: web
+    name: toccata
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: TRUST_PROXY
+        value: 1

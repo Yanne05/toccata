@@ -1,0 +1,58 @@
+import { devices, expect, test } from '@playwright/test'
+import { createGame, joinByLink, newPage, start, waitForRace } from './helpers'
+
+test('touche morte AZERTY : « ^ » puis « e » ne compte que pour « ê »', async ({ browser }) => {
+  const host = await newPage(browser)
+  const code = await createGame(host, 'être fiers')
+  const ada = await newPage(browser)
+  await joinByLink(ada, code, 'Ada')
+  await start(host)
+  await waitForRace(ada)
+  const cdp = await ada.context().newCDPSession(ada)
+  await cdp.send('Input.imeSetComposition', { text: '^', selectionStart: 1, selectionEnd: 1 })
+  await expect(ada.locator('.ch[data-s=ko]')).toHaveCount(0)
+  await cdp.send('Input.insertText', { text: 'ê' })
+  await expect(ada.locator('.ch[data-s=ok]')).toHaveCount(1)
+  await ada.keyboard.type('tre fiers', { delay: 50 })
+  await expect(ada.getByText('Aucune faute de frappe.')).toBeVisible()
+})
+
+test('clavier Android : la composition d’un mot s’affiche lettre par lettre', async ({ browser }) => {
+  const host = await newPage(browser)
+  const code = await createGame(host, 'mot suivant')
+  const ada = await newPage(browser, devices['Pixel 7'])
+  await joinByLink(ada, code, 'Ada')
+  await start(host)
+  await waitForRace(ada)
+  const cdp = await ada.context().newCDPSession(ada)
+  const compose = (text: string) => cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length })
+  await compose('m')
+  await compose('mo')
+  await expect(ada.locator('.ch[data-s=ok]')).toHaveCount(2)
+  await compose('mox')
+  await expect(ada.locator('.ch[data-s=ko]')).toHaveCount(1)
+  await compose('mo')
+  await compose('mot')
+  await cdp.send('Input.insertText', { text: 'mot' })
+  await expect(ada.locator('.ch[data-s=ok]')).toHaveCount(3)
+  await ada.waitForTimeout(300)
+  await ada.keyboard.type(' suivant', { delay: 50 })
+  await expect(ada.getByText('Fautes de frappe').locator('..')).toContainText('1')
+})
+
+test('clavier mobile ouvert : le caractère actif reste visible', async ({ browser }) => {
+  const host = await newPage(browser)
+  const text = 'Un texte qui occupe de nombreuses lignes sur un petit écran. '.repeat(6)
+  const code = await createGame(host, text)
+  const ada = await newPage(browser, { ...devices['Pixel 7'], viewport: { width: 360, height: 340 } })
+  await joinByLink(ada, code, 'Ada')
+  await start(host)
+  await waitForRace(ada)
+  await ada.keyboard.type(text.slice(0, 200), { delay: 35 })
+  await ada.waitForTimeout(300)
+  await ada.screenshot({ path: 'test-results/captures/mobile-clavier.png' })
+  const caret = (await ada.locator('.caret').boundingBox())!
+  const surface = (await ada.getByTestId('typing-surface').boundingBox())!
+  expect(caret.y).toBeGreaterThanOrEqual(surface.y - 1)
+  expect(caret.y + caret.height).toBeLessThanOrEqual(surface.y + surface.height + 1)
+})

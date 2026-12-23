@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Principe : l'aplat rose (« field ») signale les moments où l'on se rassemble
+ * (rejoindre, code, décompte, première place). Tout ce qui demande de la
+ * concentration reste neutre. Le bloc curseur est le seul motif de marque.
+ */
+:root {
+  color-scheme: light;
+  --background: #f4f5f7;
+  --foreground: #14161f;
+  --card: #ffffff;
+  --muted: #e9ebef;
+  --muted-foreground: #565b6b;
+  --border: #d9dce3;
+  --input: #858b9c;
+  --primary: #ffa1d4;
+  --primary-hover: #ff8bc9;
+  --primary-foreground: #14161f;
+  --ring: #14161f;
+  --field: #ffa1d4;
+  --field-foreground: #14161f;
+  --field-line: #14161f;
+  --field-action: #14161f;
+  --field-action-hover: #2e3242;
+  --field-action-foreground: #ffffff;
+  --success: #0a7341;
+  --destructive: #bf2318;
+  --destructive-soft: #fbdcd8;
+  --warning: #8a4b00;
+  --untyped: #6b7080;
+}
+.dark {
+  color-scheme: dark;
+  --background: #12141b;
+  --foreground: #f1f2f6;
+  --card: #1b1e28;
+  --muted: #262a37;
+  --muted-foreground: #a6abbb;
+  --border: #2f3444;
+  --input: #747a8e;
+  --primary: #ff9dd2;
+  --primary-hover: #ffb3dc;
+  --primary-foreground: #14161f;
+  --ring: #ffb3dc;
+  --field: #2a1423;
+  --field-foreground: #ffb3dc;
+  --field-line: #ff9dd2;
+  --field-action: #ff9dd2;
+  --field-action-hover: #ffb3dc;
+  --field-action-foreground: #14161f;
+  --success: #5fd699;
+  --destructive: #ff8f85;
+  --destructive-soft: #4a201d;
+  --warning: #f2b45c;
+  --untyped: #8d93a6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-field: var(--field);
+  --color-field-foreground: var(--field-foreground);
+  --color-field-line: var(--field-line);
+  --color-field-action: var(--field-action);
+  --color-field-action-hover: var(--field-action-hover);
+  --color-field-action-foreground: var(--field-action-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --shadow-dialog: 0 1px 2px rgb(20 22 31 / 0.08), 0 24px 60px -12px rgb(20 22 31 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Un champ atteint au clavier ne passe jamais sous une barre fixe. */
+  input,
+  select,
+  button {
+    scroll-margin-block: 6rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Sur l'aplat rose, l'anneau reste lisible dans les deux thèmes. */
+  .on-field :focus-visible {
+    outline-color: var(--field-foreground);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility screen-height {
+  min-height: 100dvh;
+}
+
+/* --- Zone de frappe ------------------------------------------------------ */
+
+.typing-content {
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--untyped);
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  transition: transform 160ms ease-out;
+}
+/* Aucun de ces états ne modifie la graisse, la chasse ou les marges. */
+.ch {
+  position: relative;
+  z-index: 1;
+}
+.ch[data-s='ok'] {
+  color: var(--success);
+}
+.ch[data-s='ko'] {
+  color: var(--destructive);
+  background: var(--destructive-soft);
+  box-shadow: inset 0 -3px 0 var(--destructive);
+}
+.ch[data-s='now'] {
+  color: var(--primary-foreground);
+}
+.word[data-done='ko'] {
+  text-decoration: underline wavy var(--destructive) 1px;
+  text-underline-offset: 0.35em;
+}
+.word[data-done='ok'] {
+  opacity: 0.88;
+}
+.nl {
+  opacity: 0.65;
+}
+.nl[data-s='now'],
+.nl[data-s='ko'] {
+  opacity: 1;
+}
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--primary);
+  border-radius: 3px;
+  transition: transform 70ms linear;
+  will-change: transform;
+}
+.caret[data-blocked='true'] {
+  background: var(--destructive-soft);
+  box-shadow: inset 0 -4px 0 var(--destructive);
+}
+.caret[data-blocked='true'] ~ * .ch[data-s='now'],
+.caret[data-blocked='true'] ~ .ch[data-s='now'] {
+  color: var(--destructive);
+}
+
+/* --- Mouvements ---------------------------------------------------------- */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes name-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+    background: var(--primary);
+  }
+}
+@keyframes count-in {
+  from {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.animate-appear {
+  animation: appear 220ms ease-out both;
+}
+.animate-name {
+  animation: name-in 420ms ease-out both;
+}
+.animate-count {
+  animation: count-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.animate-rise {
+  transform-origin: bottom;
+  animation: rise 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Classement projeté : remplissage par colonne, dans l'ordre des rangs. */
+@media (min-width: 1500px) {
+  [data-split] {
+    grid-template-rows: repeat(var(--rows), auto);
+  }
+}
