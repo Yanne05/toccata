@@ -87,7 +87,7 @@ export function GameForm({ onSubmit, submitLabel, onTextChange, className, ...in
             autoFocus={matchMedia('(pointer: fine)').matches}
             aria-invalid={!!errors.text || tooLong}
             aria-describedby={`${id}-stats ${id}-text-error`}
-            className="min-h-0 w-full flex-1 resize-none rounded-lg border border-input bg-card p-4 font-mono text-lg leading-[1.8] transition-colors placeholder:text-muted-foreground hover:border-foreground aria-invalid:border-2 aria-invalid:border-destructive sm:p-6 sm:text-xl sm:leading-[1.8]"
+            className="min-h-0 w-full flex-1 resize-none rounded-lg border border-input bg-card p-4 font-mono text-lg leading-[1.8] transition-colors placeholder:text-muted-foreground hover:border-foreground aria-invalid:border-destructive sm:p-6 sm:text-xl sm:leading-[1.8]"
           />
           <div id={`${id}-stats`} className="tabular mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem] text-muted-foreground">
             <span className={tooLong ? 'font-medium text-destructive' : undefined}>

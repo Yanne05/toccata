@@ -132,8 +132,13 @@
     scroll-margin-block: 6rem;
   }
   :focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+  /* Champs de saisie : le repère recouvre la bordure au lieu de la doubler. */
+  input:focus-visible,
+  textarea:focus-visible {
+    outline-offset: -1px;
   }
   /* Sur l'aplat rose, l'anneau reste lisible dans les deux thèmes. */
   .on-field :focus-visible {
@@ -170,7 +175,7 @@
 .ch[data-s='ko'] {
   color: var(--destructive);
   background: var(--destructive-soft);
-  box-shadow: inset 0 -3px 0 var(--destructive);
+  box-shadow: inset 0 -2px 0 var(--destructive);
 }
 .ch[data-s='now'] {
   color: var(--primary-foreground);
@@ -200,7 +205,7 @@
 }
 .caret[data-blocked='true'] {
   background: var(--destructive-soft);
-  box-shadow: inset 0 -4px 0 var(--destructive);
+  box-shadow: inset 0 -2px 0 var(--destructive);
 }
 .caret[data-blocked='true'] ~ * .ch[data-s='now'],
 .caret[data-blocked='true'] ~ .ch[data-s='now'] {

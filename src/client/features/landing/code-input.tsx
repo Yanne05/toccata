@@ -26,9 +26,9 @@ export function CodeInput({ value, onChange, invalid, describedBy }: CodeInputPr
             <div
               key={i}
               className={cn(
-                'tabular relative flex aspect-[4/5] max-h-44 w-full items-center justify-center rounded-md border-2 border-field-line bg-card font-heading text-[clamp(2rem,8vw,5.5rem)] font-bold leading-none text-foreground transition-shadow',
+                'tabular relative flex aspect-[4/5] max-h-44 w-full items-center justify-center rounded-md border border-field-line bg-card font-heading text-[clamp(2rem,8vw,5.5rem)] font-bold leading-none text-foreground transition-shadow',
                 i === 3 && 'ml-0',
-                focused && i === active && 'shadow-[0_0_0_3px_var(--field-line)]',
+                focused && i === active && 'shadow-[0_0_0_1px_var(--field-line)]',
                 invalid && 'border-dashed',
               )}
             >

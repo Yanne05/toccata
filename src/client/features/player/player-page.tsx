@@ -146,7 +146,7 @@ function JoinForm({ code }: { code: string }) {
             enterKeyHint="go"
             aria-invalid={failure !== null}
             aria-describedby="nickname-error"
-            className="h-16 w-full rounded-md border-2 border-field-line bg-card px-4 font-heading text-2xl font-bold text-foreground"
+            className="h-16 w-full rounded-md border border-field-line bg-card px-4 font-heading text-2xl font-bold text-foreground"
           />
           <FieldError id="nickname-error" message={failure?.message ?? null} className="mt-3" />
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
