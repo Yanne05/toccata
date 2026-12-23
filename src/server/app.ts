@@ -13,7 +13,9 @@ import { RoomManager, type AppServer } from './room-manager'
 const INSTANCE = randomUUID().slice(0, 8)
 const CLIENT_DIR = resolve(import.meta.dirname, '../client')
 
-function clientIp(req: IncomingMessage, trustProxy: number): string {
+function clientIp(req: IncomingMessage, { trustProxy, clientIpHeader }: Config): string {
+  const certified = clientIpHeader && req.headers[clientIpHeader]
+  if (typeof certified === 'string' && certified) return certified
   const direct = req.socket.remoteAddress ?? 'inconnue'
   if (trustProxy === 0) return direct
   const chain = String(req.headers['x-forwarded-for'] ?? '').split(',').map((s) => s.trim()).filter(Boolean)
@@ -68,7 +70,7 @@ export function createApp(config: Config) {
     serveClient: false,
   })
   io.use((socket, next) => {
-    socket.data.ip = clientIp(socket.request, config.trustProxy)
+    socket.data.ip = clientIp(socket.request, config)
     next()
   })
 

@@ -25,6 +25,11 @@ export function loadConfig() {
       .filter(Boolean),
     /** Nombre de proxys de confiance devant l'application (en-tête X-Forwarded-For). */
     trustProxy: int('TRUST_PROXY', 0, 0, 10),
+    /**
+     * En-tête contenant l'adresse du visiteur, écrit par l'hébergeur et non falsifiable.
+     * Prioritaire sur TRUST_PROXY. Render passe par Cloudflare et définit la variable RENDER.
+     */
+    clientIpHeader: (process.env.CLIENT_IP_HEADER ?? (process.env.RENDER ? 'cf-connecting-ip' : '')).toLowerCase(),
     maxRooms: int('MAX_ROOMS', 500, 1, 100_000),
     maxPlayers: int('MAX_PLAYERS_PER_ROOM', 100, 1, LIMITS.playersMax),
     playerGraceMs,

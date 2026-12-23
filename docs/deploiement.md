@@ -26,10 +26,14 @@ Dans un conteneur, l'adresse locale de l'ordinateur ne peut pas être détectée
 
 1. Créez un service web à partir du dépôt ; le `Dockerfile` est détecté.
 2. Fixez le nombre d'instances à 1 et désactivez la mise en veille.
-3. Définissez `TRUST_PROXY=1`, sinon toutes les limites par adresse IP s'appliquent au proxy de la plateforme.
+3. Définissez `TRUST_PROXY=1`, sinon toutes les limites par adresse IP s'appliquent au proxy de la plateforme. Sur Render, l'adresse fournie par Cloudflare est utilisée automatiquement.
 4. Contrôle de santé : `GET /healthz`.
 
 Le port est lu dans `PORT`, que ces plateformes renseignent. Sans Docker : construction `npm ci && npm run build`, démarrage `npm start`. Vérifiez les offres et la prise en charge des WebSockets dans la documentation à jour de la plateforme.
+
+### Version en ligne
+
+L'application est publiée sur https://toccata.onrender.com (offre gratuite de Render, Francfort, une instance). Après un envoi de code sur la branche `main`, ouvrez le service dans Render et choisissez « Manual Deploy » : le déploiement n'est pas automatique et interrompt les parties en cours. L'offre gratuite met le service en veille après 15 minutes d'inactivité ; ouvrez le lien une à deux minutes avant une séance.
 
 ## VPS avec Nginx
 

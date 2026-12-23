@@ -273,3 +273,17 @@ describe('expiration', () => {
     expect(await stopped).toEqual({ reason: 'server' })
   })
 })
+
+describe('adresse des visiteurs derrière un proxy', () => {
+  it('limite chaque visiteur séparément grâce à l’en-tête certifié', async () => {
+    const proxied = await startServer({ createPerIp: 1, trustProxy: 1, clientIpHeader: 'cf-connecting-ip' })
+    const create = async (ip: string) => {
+      const socket = proxied.connect({ 'cf-connecting-ip': ip, 'x-forwarded-for': `${ip}, 10.0.0.1` })
+      return socket.emitWithAck('host:create', { text: TEXT, settings: settings() })
+    }
+    expect((await create('203.0.113.1')).ok).toBe(true)
+    expect(await create('203.0.113.1')).toMatchObject({ ok: false, error: 'RATE_LIMITED' })
+    expect((await create('203.0.113.2')).ok).toBe(true)
+    await proxied.stop()
+  })
+})
