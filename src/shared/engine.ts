@@ -70,6 +70,11 @@ export class TypingEngine {
     return index < this.typed.length && !sameCharacter(this.target[index]!, this.typed[index]!)
   }
 
+  /** Le caractère est celui attendu à la position courante. */
+  expects(input: string) {
+    return this.typed.length < this.target.length && sameCharacter(this.target[this.typed.length]!, input)
+  }
+
   insert(input: string): InsertOutcome {
     if (this.typed.length >= this.target.length || this.mustCorrect) return 'ignored'
     const index = this.typed.length

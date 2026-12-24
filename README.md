@@ -79,7 +79,7 @@ Le moteur de frappe est le même des deux côtés. Le navigateur l'utilise pour 
 
 Classement, dans l'ordre : texte terminé, temps le plus court, progression, précision, vitesse nette. En cas d'égalité parfaite : le moins de fautes, puis l'ordre d'arrivée dans la salle.
 
-**Avec correction** (par défaut), une faute s'inscrit dans le texte et s'efface avec Retour arrière. La saisie se bloque 12 caractères après la première faute restante : personne n'a à effacer un paragraphe entier et taper au hasard ne rapporte rien. **Sans correction**, la faute est comptée et le curseur attend le bon caractère.
+**Sans correction** (par défaut), la faute est comptée et le curseur attend le bon caractère. **Avec correction**, une faute s'inscrit dans le texte et s'efface avec Retour arrière. La saisie se bloque 12 caractères après la première faute restante : personne n'a à effacer un paragraphe entier et taper au hasard ne rapporte rien.
 
 Les signes absents de nombreux claviers acceptent leur équivalent direct : `'` pour `’`, `"` pour `«` et `»`, `-` pour `–`, espace simple pour espace insécable. À la création, `…` devient `...` et les espaces en double sont réduits.
 

@@ -81,6 +81,15 @@ export class TypingClient {
     this.emit({ from: this.engine.cursor, to, outcome: 'erased' })
   }
 
+  /**
+   * Le clavier mobile réécrit la fin d'un mot. Sans correction, rien ne s'efface :
+   * seuls les caractères attendus avancent, les autres ont déjà été comptés.
+   */
+  replace(count: number, graphemes: string[]) {
+    this.backspace(count)
+    for (const g of graphemes) if (this.engine.allowCorrection || this.engine.expects(g)) this.insert(g)
+  }
+
   deleteWord() {
     const n = this.engine.previousWordLength()
     if (n) this.backspace(n)

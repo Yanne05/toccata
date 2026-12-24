@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
-import { createGame, joinByCode, joinByLink, newPage, start, TEXT, type, waitForRace } from './helpers'
+import { allowCorrection, createGame, joinByCode, joinByLink, newPage, start, TEXT, type, waitForRace } from './helpers'
 
 test('partie complète : quatre navigateurs, classement en direct, résultats, CSV et nouvelle manche', async ({ browser }) => {
   const host = await newPage(browser)
   const code = await createGame(host, TEXT, async (p) => {
     await p.getByLabel('Titre').fill('Finale du vendredi')
     await p.getByLabel('Objectif de vitesse').fill('20')
+    await allowCorrection(p)
   })
   await expect(host.getByRole('button', { name: 'Lancer la course' })).toBeDisabled()
 
@@ -118,9 +119,9 @@ test('limite de temps : la course s’arrête seule', async ({ browser }) => {
   await expect(ada.getByText('12mots/min')).toBeVisible()
 })
 
-test('sans correction : le curseur attend le bon caractère', async ({ browser }) => {
+test('par défaut, sans correction : le curseur attend le bon caractère', async ({ browser }) => {
   const host = await newPage(browser)
-  const code = await createGame(host, 'Bonjour\nà tous', (p) => p.getByLabel('Autoriser la correction').click())
+  const code = await createGame(host, 'Bonjour\nà tous')
   const ada = await newPage(browser)
   await joinByLink(ada, code, 'Ada')
   await start(host)
@@ -139,7 +140,7 @@ test('sans correction : le curseur attend le bon caractère', async ({ browser }
 
 test('collage bloqué, focus repris, mise en page stable', async ({ browser }) => {
   const host = await newPage(browser)
-  const code = await createGame(host, 'Un texte assez long pour vérifier que rien ne bouge pendant la frappe. '.repeat(8))
+  const code = await createGame(host, 'Un texte assez long pour vérifier que rien ne bouge pendant la frappe. '.repeat(8), allowCorrection)
   const ada = await newPage(browser)
   // Le pseudo, copié au passage, est le début exact du texte à taper.
   await ada.goto(`/j/${code}`)

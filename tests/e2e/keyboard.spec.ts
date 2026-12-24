@@ -1,5 +1,5 @@
 import { devices, expect, test } from '@playwright/test'
-import { createGame, joinByLink, newPage, start, waitForRace } from './helpers'
+import { allowCorrection, createGame, joinByLink, newPage, start, waitForRace } from './helpers'
 
 test('touche morte AZERTY : « ^ » puis « e » ne compte que pour « ê »', async ({ browser }) => {
   const host = await newPage(browser)
@@ -19,7 +19,7 @@ test('touche morte AZERTY : « ^ » puis « e » ne compte que pour « ê »', a
 
 test('clavier Android : la composition d’un mot s’affiche lettre par lettre', async ({ browser }) => {
   const host = await newPage(browser)
-  const code = await createGame(host, 'mot suivant')
+  const code = await createGame(host, 'mot suivant', allowCorrection)
   const ada = await newPage(browser, devices['Pixel 7'])
   await joinByLink(ada, code, 'Ada')
   await start(host)
@@ -38,6 +38,26 @@ test('clavier Android : la composition d’un mot s’affiche lettre par lettre'
   await ada.waitForTimeout(300)
   await ada.keyboard.type(' suivant', { delay: 50 })
   await expect(ada.getByText('Fautes de frappe').locator('..')).toContainText('1')
+})
+
+test('clavier Android, sans correction : un mot réécrit par le clavier n’ajoute pas de faute', async ({ browser }) => {
+  const host = await newPage(browser)
+  const code = await createGame(host, 'mot suivant')
+  const ada = await newPage(browser, devices['Pixel 7'])
+  await joinByLink(ada, code, 'Ada')
+  await start(host)
+  await waitForRace(ada)
+  const cdp = await ada.context().newCDPSession(ada)
+  const compose = (text: string) => cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length })
+  for (const text of ['m', 'mo', 'mox']) await compose(text)
+  await expect(ada.getByText('Tapez le caractère surligné')).toBeVisible()
+  await expect(ada.locator('.ch[data-s=ok]')).toHaveCount(2)
+  await compose('moxt')
+  await expect(ada.locator('.ch[data-s=ok]')).toHaveCount(3)
+  await cdp.send('Input.insertText', { text: 'mot' })
+  await ada.waitForTimeout(300)
+  await ada.keyboard.type(' suivant', { delay: 50 })
+  await expect(ada.getByText('Fautes de frappe').locator('..')).toContainText(/(^|\D)1(\D|$)/)
 })
 
 test('clavier mobile ouvert : le caractère actif reste visible', async ({ browser }) => {

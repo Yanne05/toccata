@@ -198,7 +198,7 @@ describe('course', () => {
 
 describe('reconnexion', () => {
   it('rend sa progression à un participant qui actualise la page', async () => {
-    const { host, code } = await createGame(server)
+    const { host, code } = await createGame(server, { allowCorrection: true })
     const a = await join(server, code, 'Ada')
     const go = next(a.socket, 'room:state', running)
     await host.emitWithAck('host:start')

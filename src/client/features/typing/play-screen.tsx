@@ -35,6 +35,7 @@ export function PlayScreen({ state, typing, rank }: PlayScreenProps) {
     const detach = attachKeyboard(node, {
       insert: (g) => current.current?.insert(g),
       backspace: (n) => current.current?.backspace(n),
+      replace: (n, g) => current.current?.replace(n, g),
       deleteWord: () => current.current?.deleteWord(),
     })
     node.focus({ preventScroll: true })

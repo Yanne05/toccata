@@ -34,6 +34,6 @@ export const DEFAULT_SETTINGS = {
   targetWpm: null,
   targetAccuracy: null,
   maxPlayers: null,
-  allowCorrection: true,
+  allowCorrection: false,
   liveLeaderboard: true,
 } as const

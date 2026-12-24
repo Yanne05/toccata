@@ -3,6 +3,8 @@ import { splitGraphemes } from '@shared/text'
 export interface KeyboardActions {
   insert: (grapheme: string) => void
   backspace: (count: number) => void
+  /** Remplace les derniers caractères : correction automatique ou accent composé. */
+  replace: (count: number, graphemes: string[]) => void
   deleteWord: () => void
 }
 
@@ -42,8 +44,8 @@ export function attachKeyboard(area: HTMLTextAreaElement, actions: KeyboardActio
     const after = splitGraphemes(area.value.normalize('NFC'))
     let same = 0
     while (same < before.length && same < after.length && before[same] === after[same]) same++
-    if (before.length > same) actions.backspace(before.length - same)
-    after.slice(same).forEach(actions.insert)
+    if (before.length > same) actions.replace(before.length - same, after.slice(same))
+    else after.slice(same).forEach(actions.insert)
     known = area.value.normalize('NFC')
   }
 

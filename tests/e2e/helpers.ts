@@ -19,6 +19,8 @@ export async function createGame(page: Page, text = TEXT, configure?: (page: Pag
   return page.url().split('/').at(-1)!
 }
 
+export const allowCorrection = (page: Page) => page.getByLabel('Autoriser la correction').click()
+
 export async function joinByCode(page: Page, code: string, nickname: string) {
   await page.goto('/')
   await page.getByLabel('Code de la partie').fill(code)
